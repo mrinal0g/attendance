@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Admin portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}" />
+  </head>
+  <body>
+    <nav class="admin-nav">
+      <a class="brand" href="{% url 'admin-students' %}">Attendance Admin</a>
+      {% if user.is_authenticated and user.is_superuser %}
+      <div>
+        <a href="{% url 'admin-students' %}">Students</a>
+        <a href="{% url 'admin-attendance' %}">Attendance</a>
+        <form method="post" action="{% url 'admin-logout' %}" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="link-button">Log out</button>
+        </form>
+      </div>
+      {% endif %}
+    </nav>
+    <main class="admin-main">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

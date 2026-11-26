@@ -1,0 +1,59 @@
+{% extends "admin_portal/base.html" %}
+
+{% block title %}Students | Attendance Admin{% endblock %}
+
+{% block content %}
+  <section class="admin-heading">
+    <p class="eyebrow">Admin portal</p>
+    <h1>Students</h1>
+    <p class="subtle">Search student details and narrow the list by batch.</p>
+  </section>
+
+  <section class="card">
+    <form method="get" class="admin-filters">
+      <div>
+        {{ form.search.label_tag }}
+        {{ form.search }}
+      </div>
+      <div>
+        {{ form.batch_id.label_tag }}
+        {{ form.batch_id }}
+      </div>
+      <button type="submit">Apply filters</button>
+      <a class="button secondary" href="{% url 'admin-students' %}">Clear</a>
+    </form>
+    {{ form.errors }}
+  </section>
+
+  <section class="card table-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Username</th>
+            <th>Full name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Batch ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+            <tr>
+              <td>{{ student.id }}</td>
+              <td>{{ student.username }}</td>
+              <td>{{ student.full_name }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.phone|default:"-" }}</td>
+              <td>{{ student.batch_id }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="subtle">No students match these filters.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="subtle">{{ students|length }} student{{ students|length|pluralize }} found.</p>
+  </section>
+{% endblock %}

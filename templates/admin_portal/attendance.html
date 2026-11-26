@@ -1,0 +1,70 @@
+{% extends "admin_portal/base.html" %}
+
+{% block title %}Attendance | Attendance Admin{% endblock %}
+
+{% block content %}
+  <section class="admin-heading">
+    <p class="eyebrow">Admin portal</p>
+    <h1>Attendance records</h1>
+    <p class="subtle">Review and export attendance across all students.</p>
+  </section>
+
+  <section class="card">
+    <form method="get" class="admin-filters">
+      <div>
+        {{ form.search.label_tag }}
+        {{ form.search }}
+      </div>
+      <div>
+        {{ form.batch_id.label_tag }}
+        {{ form.batch_id }}
+      </div>
+      <div>
+        {{ form.date.label_tag }}
+        {{ form.date }}
+      </div>
+      <div>
+        {{ form.status.label_tag }}
+        {{ form.status }}
+      </div>
+      <button type="submit">Apply filters</button>
+      <a class="button secondary" href="{% url 'admin-attendance' %}">Clear</a>
+    </form>
+    {{ form.errors }}
+    <a class="button export-button" href="{% url 'admin-attendance-export' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}">Export CSV</a>
+  </section>
+
+  <section class="card table-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Batch ID</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in attendance_records %}
+            <tr>
+              <td>{{ record.student_full_name }}</td>
+              <td>{{ record.student.username }}</td>
+              <td>{{ record.student.email }}</td>
+              <td>{{ record.batch_id|default:"-" }}</td>
+              <td>{{ record.date }}</td>
+              <td>{{ record.time|time:"H:i" }}</td>
+              <td>{{ record.get_status_display }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="subtle">No attendance records match these filters.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="subtle">{{ attendance_records|length }} attendance record{{ attendance_records|length|pluralize }} found.</p>
+  </section>
+{% endblock %}

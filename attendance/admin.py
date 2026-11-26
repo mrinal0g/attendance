@@ -57,13 +57,20 @@ class AttendanceAdmin(admin.ModelAdmin):
             (record.student_id, record.date): status_codes[record.status]
             for record in records
         }
+        batch_ids = dict(
+            StudentModel.objects.filter(
+                id__in=[student.id for student in students]
+            ).values_list("id", "batch_id")
+        )
 
         response = HttpResponse(content_type="text/csv; charset=utf-8")
         response["Content-Disposition"] = iri_to_uri(
             'attachment; filename="attendance-export.csv"'
         )
         writer = csv.writer(response)
-        writer.writerow(["S No", "Learner Name", *[date.isoformat() for date in dates]])
+        writer.writerow(
+            ["S No", "Learner Name", "Batch ID", *[date.isoformat() for date in dates]]
+        )
 
         for serial_number, student in enumerate(students, start=1):
             full_name = student.get_full_name().strip() or student.username
@@ -71,6 +78,7 @@ class AttendanceAdmin(admin.ModelAdmin):
                 [
                     serial_number,
                     full_name,
+                    batch_ids.get(student.id, ""),
                     *[
                         attendance_by_student_and_date.get((student.id, date), "")
                         for date in dates

@@ -36,4 +36,18 @@ button, .button { display: inline-block; background: #2563eb; color: #fff; borde
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: .75rem; border-bottom: 1px solid #e2e8f0; }
 th { color: #475569; }
+.admin-nav { max-width: 1200px; }
+.admin-main { max-width: 1200px; }
+.admin-heading { margin-bottom: 1.5rem; }
+.admin-heading h1, .admin-login h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.admin-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+.admin-filters > div { flex: 1 1 180px; }
+.admin-filters label { display: block; margin-bottom: .4rem; }
+.admin-filters button, .admin-filters .button { margin-bottom: 0; }
+.table-card { padding: 1.25rem; }
+.table-wrap { overflow-x: auto; }
+.admin-login { max-width: 520px; margin: 3rem auto; }
+.inline-form { display: inline-block; margin-left: 1rem; }
+.link-button { padding: 0; background: transparent; color: #334155; font-weight: 400; }
+.export-button { margin-top: 1rem; }
 @media (max-width: 560px) { main { margin-top: 1rem; } nav { font-size: .9rem; } .card { padding: 1.25rem; } }

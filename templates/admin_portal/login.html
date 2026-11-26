@@ -1,0 +1,16 @@
+{% extends "admin_portal/base.html" %}
+
+{% block title %}Admin login | Attendance Portal{% endblock %}
+
+{% block content %}
+  <section class="card admin-login">
+    <p class="eyebrow">Restricted access</p>
+    <h1>Admin login</h1>
+    <p class="subtle">Sign in with a superuser account created by the administrator.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+{% endblock %}
